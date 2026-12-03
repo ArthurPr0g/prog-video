@@ -1,4 +1,4 @@
-﻿"""Fase 6/7 - trata cada plano de vídeo direto do original e gera intermediários 1080x1920 @30 fps.
+"""Fase 6/7 - trata cada plano de vídeo direto do original e gera intermediários 1080x1920 @30 fps.
 
 Para cada plano do EDL: corte com folga de 0,5 s, (opcional) estabilização vidstab em 2 passes,
 redução de ruído, correção de cor por capítulo, escala/recorte para 9:16 e áudio WAV separado.
