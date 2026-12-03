@@ -34,7 +34,15 @@ Hand Claude a folder of raw footage and get a finished Reel back: cuts on the be
 
 ## 🚀 Install in 30 seconds
 
-**In the Claude Code terminal:**
+**The easiest way: copy and paste into your Claude Code chat** (copy button in the corner of the box):
+
+```
+Install this plugin: https://github.com/ArthurPr0g/prog-video
+```
+
+Claude follows the instructions at the end of this page and tells you when it's done.
+
+**Or do it yourself, in the Claude Code terminal:**
 
 ```
 /plugin marketplace add ArthurPr0g/prog-video
@@ -49,8 +57,6 @@ claude plugin install prog-video@prog-video
 ```
 
 **In the desktop app:** click **+** next to the message box → **Plugins** → **Add marketplace** with `ArthurPr0g/prog-video` → **Add plugin**.
-
-**Or ask Claude itself:** paste `install this plugin https://github.com/ArthurPr0g/prog-video` into the chat.
 
 After installing, start a new conversation: the skills kick in on their own when a request matches them.
 

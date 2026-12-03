@@ -32,7 +32,15 @@ Você entrega a pasta com as filmagens, o Claude devolve o Reels pronto: cortes 
 
 ## 🚀 Instale em 30 segundos
 
-**No terminal do Claude Code:**
+**O jeito mais fácil: copie e cole no chat do Claude Code** (botão de copiar no canto do quadro):
+
+```
+Instale esse plugin: https://github.com/ArthurPr0g/prog-video
+```
+
+O Claude segue as instruções do fim desta página e avisa quando terminar.
+
+**Ou você mesmo, no terminal do Claude Code:**
 
 ```
 /plugin marketplace add ArthurPr0g/prog-video
@@ -47,8 +55,6 @@ claude plugin install prog-video@prog-video
 ```
 
 **No app desktop:** clique no **+** ao lado da caixa de mensagem → **Plugins** → **Add marketplace** com `ArthurPr0g/prog-video` → **Add plugin**.
-
-**Ou peça ao próprio Claude:** cole na conversa `instale esse plugin https://github.com/ArthurPr0g/prog-video`.
 
 Depois de instalar, abra uma conversa nova: as skills entram sozinhas quando o pedido combina com elas.
 
