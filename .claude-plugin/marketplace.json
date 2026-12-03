@@ -1,0 +1,19 @@
+{
+  "name": "prog-video",
+  "owner": {
+    "name": "Arthur Prog",
+    "url": "https://github.com/ArthurPr0g"
+  },
+  "metadata": {
+    "description": "Plugin de edição de vídeo e motion graphics para o Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "prog-video",
+      "source": "./plugins/prog-video",
+      "description": "Edição de vídeo profissional com o Claude: Reels, cortes na batida, estabilização, Whisper, mixagem, Remotion, motion graphics e QA.",
+      "version": "1.0.0",
+      "category": "media"
+    }
+  ]
+}

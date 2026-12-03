@@ -1,0 +1,24 @@
+{
+  "name": "prog-video",
+  "version": "1.0.0",
+  "description": "Edição de vídeo profissional com o Claude: de material bruto a Reels pronto. Narrativa, cortes na batida, cor, estabilização, transcrição com Whisper, mixagem −14 LUFS, Remotion, motion graphics em código e loop de QA. Inclui kit de scripts reproduzível.",
+  "author": {
+    "name": "Arthur Prog",
+    "url": "https://github.com/ArthurPr0g"
+  },
+  "repository": "https://github.com/ArthurPr0g/prog-video",
+  "keywords": [
+    "video",
+    "reels",
+    "edicao",
+    "ffmpeg",
+    "remotion",
+    "whisper",
+    "audio",
+    "estabilizacao",
+    "motion-graphics",
+    "kinetic-type"
+  ],
+  "homepage": "https://github.com/ArthurPr0g/prog-video#readme",
+  "license": "MIT"
+}
