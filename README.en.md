@@ -5,11 +5,17 @@
 **Professional video editing inside Claude Code.**
 Hand Claude a folder of raw footage and get a finished Reel back: cuts on the beat, color, stabilization, captions, mixing and a quality check.
 
-**To install, copy and paste into your Claude Code chat:**
+</div>
 
-```
-Install this plugin: https://github.com/ArthurPr0g/prog-video
-```
+> [!TIP]
+> ### 🤖 Install by pasting one line into Claude
+> Copy the line below (button in the corner of the box) and paste it into the **Claude Code** chat or the **Claude app**. It installs the plugin **and everything your computer needs**, explaining each step. No technical knowledge needed.
+>
+> ```
+> Install this plugin: https://github.com/ArthurPr0g/prog-video
+> ```
+
+<div align="center">
 
 [![Version](https://img.shields.io/github/v/tag/ArthurPr0g/prog-video?label=version&color=ff6f91)](CHANGELOG.md)
 [![MIT License](https://img.shields.io/badge/license-MIT-8fd06a)](LICENSE)

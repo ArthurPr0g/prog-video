@@ -5,11 +5,17 @@
 **Edição de vídeo profissional dentro do Claude Code.**
 Você entrega a pasta com as filmagens, o Claude devolve o Reels pronto: cortes na batida, cor, estabilização, legendas, mixagem e conferência de qualidade.
 
-**Para instalar, copie e cole no chat do Claude Code:**
+</div>
 
-```
-Instale esse plugin: https://github.com/ArthurPr0g/prog-video
-```
+> [!TIP]
+> ### 🤖 Instale colando uma frase no Claude
+> Copie a linha abaixo (botão no canto do quadro) e cole no chat do **Claude Code** ou do **app do Claude**. Ele instala o plugin **e tudo que o seu computador precisa**, explicando cada passo. Não precisa saber nada técnico.
+>
+> ```
+> Instale esse plugin: https://github.com/ArthurPr0g/prog-video
+> ```
+
+<div align="center">
 
 [![Versão](https://img.shields.io/github/v/tag/ArthurPr0g/prog-video?label=vers%C3%A3o&color=ff6f91)](CHANGELOG.md)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-8fd06a)](LICENSE)
