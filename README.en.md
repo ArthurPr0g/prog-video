@@ -46,7 +46,7 @@ Install this plugin: https://github.com/ArthurPr0g/prog-video
 Install this plugin: https://github.com/ArthurPr0g/prog-video
 ```
 
-Claude follows the instructions at the end of this page and tells you when it's done.
+Claude installs the plugin **and everything it needs on your computer** (FFmpeg, Node.js, Python and the video libraries), explains each step in plain words and tells you when it's done. No technical knowledge needed: if Windows asks for permission, just click **Yes**.
 
 **Or do it yourself, in the Claude Code terminal:**
 
@@ -98,7 +98,7 @@ claude plugin uninstall prog-video@prog-video # remove
 | **NVIDIA GPU** *(optional)* | fast Whisper large-v3 (5 h of audio in ~7 min on an RTX 5080); without it, transcription falls back to the CPU, much slower | up-to-date driver |
 
 - **OS:** built and tested on **Windows 10/11** (a few helpers are `.ps1`). The Python scripts and Remotion also run on macOS and Linux.
-- **Nothing to install up front:** on the first edit, Claude checks what you already have and sets up the isolated Python environment (`venv`) and the Remotion project. Manual steps are in [`kit/README.md`](plugins/prog-video/skills/edicao-de-video/kit/README.md).
+- **Nothing to install by hand:** when you install the plugin from the chat, Claude runs [`preparar-ambiente.ps1`](plugins/prog-video/scripts/preparar-ambiente.ps1), which checks what you already have and installs what's missing, including the isolated Python environment (`venv`). To only check: `preparar-ambiente.ps1 -SoConferir`. Manual steps are in [`kit/README.md`](plugins/prog-video/skills/edicao-de-video/kit/README.md).
 - **Claude's ears (optional):** [earshot](https://github.com/Leonxlnx/earshot) gives Claude a critique of the final video's audio. The audio skill ships a script that installs it.
 
 ## ⚙️ How it works
@@ -134,9 +134,18 @@ Because everything comes from text files (`edl.json`, `montagem.json`), asking *
 
 ## 🤖 For Claude: how to install this plugin
 
-If someone asked you to install this plugin, do it in this order:
+If someone asked you to install this plugin, assume they may not be technical: do everything for them, explain each step in one plain sentence with no jargon, and only ask for something when it's unavoidable (for example, clicking **Yes** on the Windows permission prompt). Do it in this order:
 
-1. Run `claude plugin marketplace add ArthurPr0g/prog-video`, then `claude plugin install prog-video@prog-video` (user scope).
-2. Check with `claude plugin list` that `prog-video@prog-video` shows as installed.
-3. Tell them the skills apply from the **next conversation** and give two example requests: *"make a Reel from the videos in folder X"* and *"transcribe this audio with timing for every word"*.
-4. Don't install FFmpeg, Node or Python now: the `edicao-de-video` skill checks and checks what's already there and sets up the environment on the first edit.
+1. **Plugin:** run `claude plugin marketplace add ArthurPr0g/prog-video`, then `claude plugin install prog-video@prog-video` (user scope). Check with `claude plugin list`.
+2. **Tools, on Windows:** say in one sentence what you're about to install (FFmpeg, Node.js, Python and the video and audio libraries: about 1 GB, or around 3 GB with an NVIDIA card) and that it takes a few minutes. Then run the script that ships with the plugin:
+   ```powershell
+   $base = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { "$HOME\.claude" }
+   $s = Get-ChildItem "$base\plugins\cache\prog-video\prog-video\*\scripts\preparar-ambiente.ps1" | Sort-Object LastWriteTime | Select-Object -Last 1
+   powershell -NoProfile -ExecutionPolicy Bypass -File $s.FullName
+   ```
+   It skips whatever is already there, installs what's missing through `winget` and ends with an `[ok]`/`[falta]` summary (exit code 0 when everything is ready; the messages are in Portuguese, `falta` means missing). If anything is still missing:
+   - right after installing something: run the script again; if it persists, ask them to close and reopen Claude Code (the new PATH only applies to a new session) and run it once more;
+   - no `winget`: ask them to install **App Installer** from the Microsoft Store (https://apps.microsoft.com/detail/9NBLGGH4NNS1) and run it again.
+3. **Tools, on macOS or Linux** (no script): install FFmpeg, Node.js 20+ and Python 3.12 (`brew install ffmpeg node python@3.12` on macOS; `ffmpeg`, `python3-venv` and Node from NodeSource on Debian/Ubuntu), check that FFmpeg has stabilization (`ffmpeg -filters | grep vidstab`), create the venv at `~/.venvs/whisper` and install `faster-whisper scenedetect opencv-python-headless pyloudnorm soundfile pedalboard librosa pillow` in it. In the skills, use that path instead of `%LOCALAPPDATA%\venvs\whisper`.
+4. **Optional:** offer earshot (AI critique of the audio, ~1.1 GB more): on Windows, the same script with `-ComSom`.
+5. **Done:** tell them in plain words that everything is ready, that the skills apply from the **next conversation**, and give two example requests: *"make a Reel from the videos in folder X"* and *"transcribe this audio with timing for every word"*. No need to explain FFmpeg, venv or Remotion: the transcription model (~3 GB) downloads itself on the first transcription and Remotion installs itself on the first video.

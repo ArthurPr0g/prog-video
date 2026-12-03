@@ -1,4 +1,4 @@
-# Instala as ferramentas de som usadas pela skill audio-para-video (Windows).
+﻿# Instala as ferramentas de som usadas pela skill audio-para-video (Windows).
 # Este script faz:
 #   - o programa earshot (uv tool, versão fixa v0.4.1, repositório oficial github.com/Leonxlnx/earshot, MIT);
 #   - o registro do servidor MCP "earshot" no Claude Code (fica no .claude.json, que o backup não copia);

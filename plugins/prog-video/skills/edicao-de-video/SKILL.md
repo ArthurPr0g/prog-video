@@ -46,6 +46,8 @@ Skills irmãs neste plugin (carregue quando a etapa chegar):
    qualidade 1–5, decisão (usar/reserva/descartar) e motivo.
 3. **Ferramentas** — confira o que existe (ffmpeg com vidstab/xfade/loudnorm, NVENC,
    Node, Python) antes de instalar; venv isolado em `%LOCALAPPDATA%\venvs\whisper`.
+   No Windows, `scripts/preparar-ambiente.ps1` (na raiz do plugin) confere e instala tudo
+   isso de uma vez (`-SoConferir` só mostra o que falta); fale com a pessoa sem jargão.
    Remotion: fixe uma versão com ≥ 2 semanas (licença grátis p/ pessoa física e empresa até 3).
 4. **Direção criativa** — compare no máximo 3 formatos e recomende 1. O que funcionou:
    "diário de bordo" (rótulo discreto `15:20 · BR-455 · Planura, MG` em cada cena).
