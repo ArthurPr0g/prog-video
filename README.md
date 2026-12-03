@@ -16,7 +16,7 @@ Instale esse plugin: https://github.com/ArthurPr0g/prog-video
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](https://claude.com/claude-code)
 [![Estrelas](https://img.shields.io/github/stars/ArthurPr0g/prog-video?style=social)](https://github.com/ArthurPr0g/prog-video/stargazers)
 
-<img src="docs/previa.svg" alt="Um celular mostra um Reels trocando de plano na batida da música enquanto a linha do tempo, com vídeo, texto, música e voz, é percorrida pelo cursor" width="760">
+<img src="docs/previa.webp" alt="Prévia de 11 segundos feita com o próprio plugin: as filmagens brutas voam para a linha do tempo, os cortes caem na batida, a legenda aparece palavra por palavra, a cor ganha um antes e depois e o áudio é conferido em −14 LUFS, num celular ao lado da linha do tempo" width="760">
 
 **[Instalar](#-instale-em-30-segundos)** · **[As 6 skills](#-as-6-skills)** · **[Requisitos](#-requisitos)** · **[Como funciona](#-como-funciona)** · **[English](README.en.md)**
 
@@ -124,6 +124,7 @@ Como tudo sai de arquivos de texto (`edl.json`, `montagem.json`), pedir *"corta 
 - [**earshot**](https://github.com/Leonxlnx/earshot) (MIT): crítica de áudio por IA.
 - [**Remotion**](https://www.remotion.dev): montagem do vídeo em React. Tem [licença própria](https://www.remotion.dev/license): grátis para pessoas e empresas de até 3 pessoas, inclusive uso comercial; empresas maiores precisam da licença paga.
 - Trilhas sugeridas pela skill vêm do [Mixkit](https://mixkit.co/license/), que tem licença própria. Confira sempre a licença da faixa antes de publicar.
+- A prévia do topo foi feita com o próprio plugin ([projeto](docs/previa-projeto/)), com filmagens em domínio público (CC0) do [Wikimedia Commons](https://commons.wikimedia.org).
 
 ## 📄 Licença
 

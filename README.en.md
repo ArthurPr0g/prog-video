@@ -16,7 +16,7 @@ Install this plugin: https://github.com/ArthurPr0g/prog-video
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](https://claude.com/claude-code)
 [![Stars](https://img.shields.io/github/stars/ArthurPr0g/prog-video?style=social)](https://github.com/ArthurPr0g/prog-video/stargazers)
 
-<img src="docs/previa.svg" alt="A phone plays a Reel that cuts on the music's beat while the timeline, with video, text, music and voice tracks, is swept by the playhead" width="760">
+<img src="docs/previa.webp" alt="An 11-second preview made with the plugin itself: raw footage flies into the timeline, cuts land on the beat, captions appear word by word, the color gets a before and after and the audio is checked at −14 LUFS, on a phone next to the timeline" width="760">
 
 **[Install](#-install-in-30-seconds)** · **[The 6 skills](#-the-6-skills)** · **[Requirements](#-requirements)** · **[How it works](#-how-it-works)** · **[Português](README.md)**
 
@@ -124,6 +124,7 @@ Because everything comes from text files (`edl.json`, `montagem.json`), asking *
 - [**earshot**](https://github.com/Leonxlnx/earshot) (MIT): AI audio critique.
 - [**Remotion**](https://www.remotion.dev): video assembly in React. It has its [own license](https://www.remotion.dev/license): free for individuals and companies of up to 3 people, commercial use included; larger companies need a paid license.
 - Music suggested by the skill comes from [Mixkit](https://mixkit.co/license/), which has its own license. Always check a track's license before publishing.
+- The preview at the top was made with the plugin itself ([project](docs/previa-projeto/)), using public domain (CC0) footage from [Wikimedia Commons](https://commons.wikimedia.org).
 
 ## 📄 License
 
