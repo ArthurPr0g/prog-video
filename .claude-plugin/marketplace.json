@@ -12,7 +12,7 @@
       "name": "prog-video",
       "source": "./plugins/prog-video",
       "description": "Edição de vídeo profissional com o Claude: Reels, cortes na batida, estabilização, Whisper, mixagem, Remotion, motion graphics e QA.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "category": "media"
     }
   ]

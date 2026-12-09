@@ -72,7 +72,7 @@ velocidade, grade de batidas, foto deitada e print de conversa animado; o
 ## Como começar um projeto novo
 
 ```powershell
-$kit = "<pasta desta skill>\kit"          # a "Base directory" mostrada ao carregar a skill
+$kit = "<pasta desta skill>\kit"          # Claude Code: a "Base directory" mostrada ao carregar a skill; Codex: ~/.agents/skills/edicao-de-video
 New-Item -ItemType Directory -Force media\originals, media\working, analysis, planning, project, exports | Out-Null
 Copy-Item "$kit\*" project\ -Recurse
 '{"nome": "Nome do Video - Reels"}' | Set-Content planning\projeto.json -Encoding utf8

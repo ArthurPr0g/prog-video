@@ -2,11 +2,14 @@
 
 Todas as mudanças importantes deste plugin ficam aqui. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o [SemVer](https://semver.org/lang/pt-BR/).
 
-## [Não lançado]
+## [1.2.0] - 2026-12-09
 
 ### Incluído
 - README (português e inglês): como instalar as 6 skills no Codex (ChatGPT), em `~/.agents/skills`, com a seção "Para o Codex" que a IA segue sozinha.
 - README: seção "Para a IA: qual caminho seguir". Com um prompt só, a IA descobre onde está rodando (Claude Code, Codex, outra IA no computador ou chat comum) e segue o caminho certo; no chat comum, avisa que não consegue em vez de fingir.
+
+### Mudado
+- Skill `edicao-de-video`: a dica de onde fica a pasta da skill vale também para o Codex (`~/.agents/skills/edicao-de-video`).
 
 ## [1.1.0] - 2026-12-03
 
