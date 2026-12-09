@@ -14,6 +14,8 @@ Você entrega a pasta com as filmagens, o Claude devolve o Reels pronto: cortes 
 > ```
 > Instale esse plugin: https://github.com/ArthurPr0g/prog-video
 > ```
+>
+> Usa o **Codex** (ChatGPT)? Veja [Instalar no Codex](#-instalar-no-codex-chatgpt).
 
 <div align="center">
 
@@ -80,6 +82,16 @@ claude plugin uninstall prog-video@prog-video # remove
 ```
 
 </details>
+
+### 🟢 Instalar no Codex (ChatGPT)
+
+As 6 skills seguem o padrão aberto de skills (pasta com `SKILL.md`), que o [Codex](https://developers.openai.com/codex/skills) também lê. Só muda a instalação. Cole isto no Codex:
+
+```
+Instale as skills do Prog Video e prepare o meu computador, seguindo a seção "Para o Codex" do README: https://github.com/ArthurPr0g/prog-video
+```
+
+O chat comum do ChatGPT (site ou app) não serve: o plugin precisa de uma IA que trabalhe no seu computador, abrindo os arquivos e rodando FFmpeg, Python e Remotion.
 
 ## 🧰 As 6 skills
 
@@ -155,3 +167,22 @@ Se alguém te pediu para instalar este plugin, considere que a pessoa pode não 
 3. **Ferramentas, no macOS ou Linux** (não há script): instale FFmpeg, Node.js 20+ e Python 3.12 (`brew install ffmpeg node python@3.12` no macOS; `ffmpeg`, `python3-venv` e Node pelo NodeSource no Debian/Ubuntu), confira se o FFmpeg tem estabilização (`ffmpeg -filters | grep vidstab`), crie o venv em `~/.venvs/whisper` e instale nele `faster-whisper scenedetect opencv-python-headless pyloudnorm soundfile pedalboard librosa pillow`. Nas skills, use esse caminho no lugar de `%LOCALAPPDATA%\venvs\whisper`.
 4. **Opcional:** ofereça o earshot (crítica do áudio por IA, mais ~1,1 GB): no Windows, o mesmo script com `-ComSom`.
 5. **Fim:** diga em linguagem simples que está tudo pronto, que as skills valem a partir da **próxima conversa** e dê dois exemplos de pedido: *"monta um Reels com os vídeos da pasta X"* e *"transcreve esse áudio com o tempo de cada palavra"*. Não precisa explicar FFmpeg, venv ou Remotion: o modelo de transcrição (~3 GB) baixa sozinho na primeira transcrição e o Remotion se instala no primeiro vídeo.
+
+## 🤖 Para o Codex: como instalar as skills
+
+Se alguém te pediu para instalar o Prog Video no Codex, siga o mesmo cuidado da seção acima: faça tudo pela pessoa, explique cada passo numa frase simples e só peça algo quando for indispensável. O Codex lê as skills do usuário em `~/.agents/skills` ([documentação](https://developers.openai.com/codex/skills)).
+
+1. **Baixar:** clone o repositório em `~/prog-video` (`git clone https://github.com/ArthurPr0g/prog-video "$HOME/prog-video"`; se já existir, `git -C "$HOME/prog-video" pull`). Sem git, baixe e extraia `https://github.com/ArthurPr0g/prog-video/archive/refs/heads/main.zip` no mesmo lugar.
+2. **Copiar as skills:** copie cada pasta de `plugins/prog-video/skills/` **inteira** (com `kit/`, `scripts/` e `references/`) para `~/.agents/skills/`, mantendo os nomes, por cima de versões antigas:
+   ```powershell
+   $dest = "$HOME\.agents\skills"; New-Item -ItemType Directory -Force $dest | Out-Null
+   Copy-Item "$HOME\prog-video\plugins\prog-video\skills\*" $dest -Recurse -Force
+   ```
+   No macOS ou Linux: `mkdir -p ~/.agents/skills && cp -R ~/prog-video/plugins/prog-video/skills/* ~/.agents/skills/`.
+3. **Ferramentas, no Windows:** como no passo 2 da seção do Claude, mas rodando o script a partir do repositório baixado:
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File "$HOME\prog-video\plugins\prog-video\scripts\preparar-ambiente.ps1"
+   ```
+   Os casos de `[falta]` se resolvem do mesmo jeito (rodar de novo, reabrir o Codex, instalar o winget). No macOS ou Linux, siga o passo 3 da seção do Claude. O earshot (opcional) é o mesmo script com `-ComSom`.
+4. **Nas skills:** quando uma skill falar em "pasta desta skill" ou "Base directory", use `~/.agents/skills/<nome-da-skill>`. Onde ela citar ferramentas do Claude, use as equivalentes do Codex.
+5. **Fim:** o Codex detecta skills novas sozinho; se não aparecerem, peça para a pessoa reiniciar o Codex. Para atualizar no futuro, repita os passos 1 e 2. Termine como no passo 5 da seção do Claude.

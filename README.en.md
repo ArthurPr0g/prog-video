@@ -14,6 +14,8 @@ Hand Claude a folder of raw footage and get a finished Reel back: cuts on the be
 > ```
 > Install this plugin: https://github.com/ArthurPr0g/prog-video
 > ```
+>
+> Using **Codex** (ChatGPT)? See [Install in Codex](#-install-in-codex-chatgpt).
 
 <div align="center">
 
@@ -82,6 +84,16 @@ claude plugin uninstall prog-video@prog-video # remove
 ```
 
 </details>
+
+### 🟢 Install in Codex (ChatGPT)
+
+The 6 skills follow the open skills format (a folder with a `SKILL.md`), which [Codex](https://developers.openai.com/codex/skills) reads too. Only the install is different. Paste this into Codex:
+
+```
+Install the Prog Video skills and set up my computer, following the "For Codex" section of the README: https://github.com/ArthurPr0g/prog-video
+```
+
+The regular ChatGPT chat (website or app) won't work: the plugin needs an AI that works on your computer, opening your files and running FFmpeg, Python and Remotion.
 
 ## 🧰 The 6 skills
 
@@ -155,3 +167,22 @@ If someone asked you to install this plugin, assume they may not be technical: d
 3. **Tools, on macOS or Linux** (no script): install FFmpeg, Node.js 20+ and Python 3.12 (`brew install ffmpeg node python@3.12` on macOS; `ffmpeg`, `python3-venv` and Node from NodeSource on Debian/Ubuntu), check that FFmpeg has stabilization (`ffmpeg -filters | grep vidstab`), create the venv at `~/.venvs/whisper` and install `faster-whisper scenedetect opencv-python-headless pyloudnorm soundfile pedalboard librosa pillow` in it. In the skills, use that path instead of `%LOCALAPPDATA%\venvs\whisper`.
 4. **Optional:** offer earshot (AI critique of the audio, ~1.1 GB more): on Windows, the same script with `-ComSom`.
 5. **Done:** tell them in plain words that everything is ready, that the skills apply from the **next conversation**, and give two example requests: *"make a Reel from the videos in folder X"* and *"transcribe this audio with timing for every word"*. No need to explain FFmpeg, venv or Remotion: the transcription model (~3 GB) downloads itself on the first transcription and Remotion installs itself on the first video.
+
+## 🤖 For Codex: how to install the skills
+
+If someone asked you to install Prog Video in Codex, take the same care as in the section above: do everything for them, explain each step in one plain sentence and only ask for something when it's unavoidable. Codex reads user skills from `~/.agents/skills` ([docs](https://developers.openai.com/codex/skills)).
+
+1. **Download:** clone the repository into `~/prog-video` (`git clone https://github.com/ArthurPr0g/prog-video "$HOME/prog-video"`; if it's already there, `git -C "$HOME/prog-video" pull`). Without git, download and extract `https://github.com/ArthurPr0g/prog-video/archive/refs/heads/main.zip` to the same place.
+2. **Copy the skills:** copy each folder in `plugins/prog-video/skills/` **whole** (with `kit/`, `scripts/` and `references/`) into `~/.agents/skills/`, keeping the names and overwriting older versions:
+   ```powershell
+   $dest = "$HOME\.agents\skills"; New-Item -ItemType Directory -Force $dest | Out-Null
+   Copy-Item "$HOME\prog-video\plugins\prog-video\skills\*" $dest -Recurse -Force
+   ```
+   On macOS or Linux: `mkdir -p ~/.agents/skills && cp -R ~/prog-video/plugins/prog-video/skills/* ~/.agents/skills/`.
+3. **Tools, on Windows:** as in step 2 of the Claude section, but run the script from the downloaded repository:
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File "$HOME\prog-video\plugins\prog-video\scripts\preparar-ambiente.ps1"
+   ```
+   Any `[falta]` is handled the same way (run it again, reopen Codex, install winget). On macOS or Linux, follow step 3 of the Claude section. earshot (optional) is the same script with `-ComSom`.
+4. **In the skills:** when a skill mentions "pasta desta skill" (this skill's folder) or "Base directory", use `~/.agents/skills/<skill-name>`. Where it mentions Claude tools, use the Codex equivalents.
+5. **Done:** Codex picks up new skills on its own; if they don't show up, ask them to restart Codex. To update later, repeat steps 1 and 2. Finish as in step 5 of the Claude section.
