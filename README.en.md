@@ -150,6 +150,17 @@ Because everything comes from text files (`edl.json`, `montagem.json`), asking *
 
 ---
 
+## 🧭 For the AI: which path to take
+
+If someone sent you this link to install or use Prog Video, first check where you are running and follow only the right path:
+
+- **You are Claude Code** (you can run the `claude` command): follow [For Claude](#-for-claude-how-to-install-this-plugin).
+- **You are Codex** (OpenAI): follow [For Codex](#-for-codex-how-to-install-the-skills).
+- **You are another AI that runs commands on the person's computer** (Gemini CLI, Cursor, GitHub Copilot or other): follow steps 1 and 3 of [For Codex](#-for-codex-how-to-install-the-skills) to download the repository and set up the computer. Copy the skill folders into the skills folder your tool reads, if it has one; if not, read the skills straight from `~/prog-video/plugins/prog-video/skills/<skill-name>/SKILL.md`.
+- **You can't run commands or open files on the person's computer** (the regular ChatGPT, Claude or Gemini chat, on the web or in the app): say so in one plain sentence, explain that Prog Video needs **Claude Code** or **Codex** (included with ChatGPT Plus) and stop there. Don't pretend you installed it or try to edit the video.
+
+If the person also asked for a video in the same message, don't ask them to open a new conversation after installing: read the `SKILL.md` of the `edicao-de-video` skill from where you installed it (and the other skills when useful) and follow its instructions.
+
 ## 🤖 For Claude: how to install this plugin
 
 If someone asked you to install this plugin, assume they may not be technical: do everything for them, explain each step in one plain sentence with no jargon, and only ask for something when it's unavoidable (for example, clicking **Yes** on the Windows permission prompt). Do it in this order:

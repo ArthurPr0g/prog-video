@@ -150,6 +150,17 @@ Como tudo sai de arquivos de texto (`edl.json`, `montagem.json`), pedir *"corta 
 
 ---
 
+## 🧭 Para a IA: qual caminho seguir
+
+Se alguém te mandou este link para instalar ou usar o Prog Video, veja primeiro onde você está rodando e siga só o caminho certo:
+
+- **Você é o Claude Code** (consegue rodar o comando `claude`): siga [Para o Claude](#-para-o-claude-como-instalar-este-plugin).
+- **Você é o Codex** (OpenAI): siga [Para o Codex](#-para-o-codex-como-instalar-as-skills).
+- **Você é outra IA que roda comandos no computador da pessoa** (Gemini CLI, Cursor, GitHub Copilot ou outra): siga os passos 1 e 3 de [Para o Codex](#-para-o-codex-como-instalar-as-skills) para baixar o repositório e preparar o computador. Copie as pastas das skills para a pasta de skills que a sua ferramenta lê, se ela tiver uma; se não tiver, leia as skills direto de `~/prog-video/plugins/prog-video/skills/<nome-da-skill>/SKILL.md`.
+- **Você não consegue rodar comandos nem abrir arquivos no computador da pessoa** (chat comum do ChatGPT, do Claude ou do Gemini, no site ou no app): diga isso numa frase simples, explique que o Prog Video precisa do **Claude Code** ou do **Codex** (que vem no ChatGPT Plus) e pare por aí. Não finja que instalou nem tente editar o vídeo.
+
+Se a pessoa também pediu um vídeo na mesma mensagem, depois de instalar não peça para ela abrir outra conversa: leia o `SKILL.md` da skill `edicao-de-video` na pasta onde você instalou (e as outras skills quando forem úteis) e siga as instruções.
+
 ## 🤖 Para o Claude: como instalar este plugin
 
 Se alguém te pediu para instalar este plugin, considere que a pessoa pode não ser técnica: faça tudo por ela, explique cada passo numa frase simples, sem jargão, e só peça algo quando for indispensável (por exemplo, clicar em **Sim** na janela de permissão do Windows). Siga nesta ordem:
